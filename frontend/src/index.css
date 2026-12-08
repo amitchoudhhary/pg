@@ -111,3 +111,25 @@ tr.faded { opacity: .55; }
 .details dt { font-size: .72rem; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
 .details dd { margin: 2px 0 0; font-weight: 500; font-size: .92rem; }
 .student-body .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* ---- mobile improvements ---- */
+.student-grid { grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); }
+input, select { font-size: 16px; } /* phone par input dabane par zoom nahi hoga */
+.table-wrap table { min-width: 640px; } /* tables pichkengi nahi, side me scroll hongi */
+
+@media (max-width: 760px) {
+  .page { padding: 16px 12px 40px; }
+  .topbar { flex-direction: column; align-items: stretch; gap: 8px; }
+  .topbar nav { overflow-x: auto; }
+  .topbar nav a { white-space: nowrap; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stat strong { font-size: 1.3rem; }
+  .modal { padding: 14px; }
+  .student-head { padding: 12px; }
+  .btn.small { padding: 8px 12px; }
+}
+
+@media (max-width: 420px) {
+  .stats { grid-template-columns: 1fr; }
+  .filters { grid-template-columns: 1fr; }
+}
